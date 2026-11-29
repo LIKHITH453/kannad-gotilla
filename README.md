@@ -24,11 +24,12 @@ The design rule is simple: **the app never accepts a fare without Rohan's explic
 
 ## Pitch deck
 
-- [Presentation (self-contained HTML)](pitch/index.html) — ←/→ to navigate, `N` for speaker notes, `F` for fullscreen, print to PDF.
+- **Live deck:** https://likhith453.github.io/kannad-gotilla/
 - [PDF](pitch/Kannad-Gotilla-Deck.pdf)
 - [Deck source with speaker notes](pitch/deck.md)
+- [Self-contained HTML](pitch/index.html) — download and open locally for fullscreen presenting.
 
-The deck is written for a competition / pre-seed audience (8–10 minutes): problem, solution, product, why now, market, business model, proof, GTM, competition, team, and a ₹15 lakh pilot ask. Regenerate after edits:
+The deck is written for a competition / pre-seed audience (8–10 minutes): problem, solution, product, why now, market, business model, proof, GTM, competition, team, and a ₹15 lakh pilot ask. The live deck uses ←/→ to navigate, `N` for speaker notes, `F` for fullscreen. Regenerate after edits:
 
 ```bash
 node pitch/build.mjs
