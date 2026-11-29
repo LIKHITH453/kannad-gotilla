@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kannad Gotilla — Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Kannada:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green-950: #0b231b;
+    --green-900: #12352a;
+    --green-800: #1b4939;
+    --green-700: #26614b;
+    --green-500: #3f9a6b;
+    --mint: #dcefe2;
+    --mint-2: #eaf5ec;
+    --cream: #f3f4ed;
+    --cream-2: #e9ecdf;
+    --paper: #fffdf7;
+    --ink: #13231c;
+    --ink-2: #34473d;
+    --muted: #65756a;
+    --line: #dfe5d9;
+    --amber: #e0a23f;
+    --amber-dark: #9a6418;
+    --amber-soft: #fbf0d8;
+    --red: #b6523c;
+    --font-display: 'Manrope', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-kn: 'Noto Sans Kannada', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #081610; color: var(--ink); font-family: var(--font-body); }
+  button { font: inherit; cursor: pointer; }
+  .deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--cream); }
+  .slide {
+    position: absolute; inset: 0; display: none; flex-direction: column;
+    padding: 4.6vh 6vw 5.6vh;
+    background:
+      radial-gradient(1100px 620px at 12% -10%, #e4eddc 0%, transparent 60%),
+      radial-gradient(900px 520px at 112% 112%, #f0e6cf 0%, transparent 55%),
+      var(--cream);
+  }
+  .slide.active { display: flex; }
+  .slide.dark {
+    color: var(--cream);
+    background:
+      radial-gradient(circle at 88% 6%, rgba(224, 162, 63, .28), transparent 36%),
+      radial-gradient(circle at 6% 104%, rgba(63, 154, 107, .30), transparent 46%),
+      linear-gradient(150deg, var(--green-700), var(--green-900) 58%, var(--green-950));
+  }
+
+  .slide-head { display: flex; align-items: center; gap: 12px; margin-bottom: 2.2vh; }
+  .slide-no { font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--muted); }
+  .dark .slide-no { color: rgba(243,244,237,.55); }
+  .kicker { margin: 0; font-size: clamp(10px, .82vw, 12px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--green-700); }
+  .dark .kicker { color: #f0c477; }
+  h1, h2, h3 { font-family: var(--font-display); margin: 0; }
+  h2 {
+    font-size: clamp(27px, 3.35vw, 44px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    max-width: 20ch;
+  }
+  h2 em, h1 em { font-style: normal; color: var(--amber-dark); }
+  .dark h2 em, .dark h1 em { color: #f0c477; }
+  .lede { margin: 1.8vh 0 0; max-width: 38ch; font-size: clamp(14px, 1.28vw, 19px); line-height: 1.5; color: var(--ink-2); }
+  .dark .lede { color: rgba(243,244,237,.76); }
+  .split { flex: 1; display: grid; grid-template-columns: 1.08fr .92fr; gap: 4vw; align-items: start; margin-top: 2.6vh; min-height: 0; }
+  .split.wide { grid-template-columns: 1fr; align-content: start; }
+  .bullets { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4vh; }
+  .bullets li { position: relative; padding-left: 20px; font-size: clamp(13px, 1.18vw, 18px); line-height: 1.48; color: var(--ink-2); max-width: 48ch; }
+  .bullets li::before { content: ''; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--green-500); box-shadow: 0 0 0 4px rgba(63,154,107,.14); }
+  .dark .bullets li { color: rgba(243,244,237,.8); }
+  .est { font-size: .78em; font-weight: 600; color: var(--muted); }
+  .dark .est { color: rgba(243,244,237,.5); }
+  .pull { margin-top: auto; padding-top: 2vh; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: clamp(15px, 1.5vw, 21px); font-weight: 700; letter-spacing: -.02em; color: var(--green-800); max-width: 46ch; }
+  .pull em { font-style: normal; color: var(--amber-dark); }
+
+  .cover { justify-content: center; }
+  .cover-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 3vw; align-items: center; }
+  .brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 3vh; }
+  .brandmark {
+    width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 16px;
+    background: linear-gradient(150deg, var(--green-700), var(--green-900));
+    color: var(--cream); font-family: var(--font-kn); font-size: 28px; line-height: 1;
+    box-shadow: 0 10px 22px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .brand { font-family: var(--font-display); font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+  .tagline { margin-top: 2px; font-size: 11px; color: rgba(243,244,237,.62); }
+  .cover h1 { font-size: clamp(40px, 4.9vw, 66px); font-weight: 800; line-height: 1.02; letter-spacing: -.045em; }
+  .cover .lede { font-size: clamp(14px, 1.2vw, 18px); max-width: 34ch; }
+  .cover-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4vh; }
+  .cover-meta span { padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(243,244,237,.16); background: rgba(255,255,255,.06); font-size: 10px; font-weight: 600; color: rgba(243,244,237,.8); }
+  .phone-cover { display: flex; justify-content: center; }
+  .phone {
+    position: relative; border-radius: 34px; border: 7px solid #0d211a; overflow: hidden;
+    background: #0d211a; box-shadow: 0 30px 70px rgba(0,0,0,.42), 0 4px 14px rgba(0,0,0,.24);
+  }
+  .phone img { display: block; width: 100%; height: auto; }
+  .phone.cover-phone { width: min(22vw, 255px); }
+  .phone.small { width: min(28vw, 156px); margin: 0 auto; border-radius: 26px; border-width: 5px; }
+
+  .diagram { display: grid; grid-template-columns: 1fr auto 1.08fr auto 1fr; gap: .8vw; align-items: center; }
+  .node { padding: 2.2vh 1.2vw; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(18,53,42,.08); text-align: center; }
+  .node .icon { font-size: 26px; line-height: 1; }
+  .node h3 { margin: 8px 0 4px; font-size: clamp(12px, 1vw, 15px); font-weight: 800; }
+  .node p { margin: 0; font-size: clamp(10px, .82vw, 12px); line-height: 1.35; color: var(--muted); }
+  .node.mid { background: linear-gradient(150deg, var(--green-700), var(--green-900)); color: var(--cream); border-color: transparent; box-shadow: 0 18px 40px rgba(18,53,42,.25); }
+  .node.mid p { color: rgba(243,244,237,.7); }
+  .arrow { font-size: 22px; color: var(--green-500); font-weight: 800; }
+  .lock-note { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 7px 10px; border-radius: 999px; background: var(--mint-2); color: var(--green-700); font-size: 10px; font-weight: 700; }
+
+  .bubbles { position: relative; display: grid; gap: 1.6vh; justify-items: center; }
+  .bubble { max-width: 24ch; padding: 14px 18px; border-radius: 22px; font-family: var(--font-display); font-size: clamp(18px, 1.9vw, 27px); font-weight: 800; box-shadow: 0 12px 30px rgba(18,53,42,.12); }
+  .bubble.rider { background: var(--paper); border: 1px solid var(--line); justify-self: start; }
+  .bubble.driver { background: var(--green-800); color: var(--cream); justify-self: end; font-family: var(--font-kn); font-weight: 600; }
+  .broken { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+  .broken::before, .broken::after { content: ''; width: 34px; height: 1px; background: rgba(182,82,60,.5); }
+
+  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4vw; align-items: end; }
+  .phone-card { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+  .phone-cap { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.3; text-align: center; }
+  .phone-cap b { display: block; color: var(--ink); font-size: 11px; }
+  .metrics-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2.4vh; }
+  .pill { padding: 7px 11px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 10px; font-weight: 700; color: var(--ink-2); }
+  .pill b { color: var(--green-700); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2vw; margin-top: 1vh; }
+  .card { padding: 2.4vh 1.4vw; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(18,53,42,.07); }
+  .card .big { font-family: var(--font-display); font-size: clamp(28px, 3vw, 42px); font-weight: 800; letter-spacing: -.04em; color: var(--green-800); }
+  .card .label { margin-top: 4px; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .card p { margin: 10px 0 0; font-size: clamp(11px, .9vw, 13px); line-height: 1.45; color: var(--ink-2); }
+
+  .market { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2vw; align-items: stretch; margin-top: 1.2vh; }
+  .market .card { display: flex; flex-direction: column; justify-content: space-between; }
+  .market .big { font-size: clamp(26px, 2.7vw, 38px); }
+  .market .sub { margin-top: 6px; font-size: 11px; color: var(--muted); }
+  .market .tag { align-self: flex-start; margin-top: 16px; padding: 4px 8px; border-radius: 999px; background: var(--mint-2); color: var(--green-700); font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+  .market .card.tam { background: linear-gradient(150deg, var(--green-700), var(--green-900)); border-color: transparent; color: var(--cream); }
+  .market .card.tam .big { color: var(--cream); }
+  .market .card.tam .sub { color: rgba(243,244,237,.7); }
+  .market .card.tam .tag { background: rgba(255,255,255,.12); color: #f0c477; }
+
+  .econ { width: 100%; border-collapse: collapse; font-size: clamp(11px, .95vw, 14px); }
+  .econ th, .econ td { padding: 1.35vh 1vw; text-align: right; border-bottom: 1px solid var(--line); }
+  .econ th:first-child, .econ td:first-child { text-align: left; color: var(--ink-2); }
+  .econ thead th { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .econ .good { color: var(--green-700); font-weight: 800; }
+  .econ .total { font-weight: 800; color: var(--ink); }
+  .margin-box { margin-top: 2vh; display: flex; gap: 10px; align-items: center; padding: 14px 16px; border-radius: 18px; background: var(--mint-2); border: 1px solid #cfe4d4; }
+  .margin-box b { font-family: var(--font-display); font-size: clamp(20px, 2vw, 28px); color: var(--green-800); }
+  .margin-box span { font-size: 11px; line-height: 1.4; color: var(--green-700); }
+
+  .proof { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1vw; }
+  .proof .card { padding: 2vh 1.2vw; }
+  .proof .big { font-size: clamp(24px, 2.6vw, 36px); }
+  .terminal { border-radius: 18px; background: #0d211a; color: #bfe6cc; padding: 2vh 1.2vw; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(9px, .8vw, 12px); line-height: 1.6; overflow: hidden; }
+  .terminal .dim { color: #6f9a82; }
+  .terminal .ok { color: #f0c477; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2vw; }
+  .step { position: relative; padding: 2.4vh 1.4vw; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(18,53,42,.07); }
+  .step .num { font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 38px); font-weight: 800; color: var(--amber); line-height: 1; }
+  .step h3 { margin: 10px 0 6px; font-size: clamp(13px, 1.1vw, 16px); font-weight: 800; }
+  .step p { margin: 0; font-size: clamp(10px, .88vw, 12.5px); line-height: 1.45; color: var(--ink-2); }
+  .step .target { display: inline-block; margin-top: 12px; padding: 4px 8px; border-radius: 999px; background: var(--mint-2); color: var(--green-700); font-size: 9px; font-weight: 800; }
+
+  .matrix-wrap { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 8px; }
+  .axis-y { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .axis-x { grid-column: 2; text-align: center; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .matrix { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; min-height: 34vh; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--paper); }
+  .quad { position: relative; padding: 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .quad:nth-child(2n) { border-right: 0; }
+  .quad:nth-child(n+3) { border-bottom: 0; }
+  .quad .q { font-size: 8.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .dot { position: absolute; padding: 4px 8px; border-radius: 999px; font-size: 9px; font-weight: 800; white-space: nowrap; }
+  .dot.us { background: var(--green-800); color: var(--cream); box-shadow: 0 6px 14px rgba(18,53,42,.24); }
+  .dot.them { background: var(--cream-2); color: var(--ink-2); border: 1px solid var(--line); }
+  .moat { display: grid; gap: .9vh; margin: 0; padding: 0; list-style: none; }
+  .moat li { padding: 9px 11px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); font-size: clamp(10px, .9vw, 13px); line-height: 1.35; color: var(--ink-2); }
+  .moat b { color: var(--green-800); }
+
+  .team-card { display: flex; gap: 14px; align-items: center; padding: 18px; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(18,53,42,.07); }
+  .avatar { width: 64px; height: 64px; flex: none; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(150deg, var(--green-700), var(--green-900)); color: var(--cream); font-family: var(--font-display); font-size: 24px; font-weight: 800; }
+  .team-card h3 { margin: 0; font-size: 18px; }
+  .team-card p { margin: 4px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+  .timeline { display: grid; gap: 10px; margin-top: 1.4vh; }
+  .tl { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: start; }
+  .tl .when { font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--amber-dark); padding-top: 3px; }
+  .tl .what { padding: 9px 11px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); font-size: 11px; line-height: 1.4; color: var(--ink-2); }
+  .tl .what b { color: var(--ink); }
+
+  .ask-box { position: relative; overflow: hidden; padding: 3.2vh 2.4vw; border-radius: 28px; color: var(--cream); background: radial-gradient(circle at 90% 0%, rgba(224,162,63,.3), transparent 40%), linear-gradient(150deg, var(--green-700), var(--green-900) 62%, var(--green-950)); box-shadow: 0 26px 60px rgba(18,53,42,.26); }
+  .ask-box .amount { font-family: var(--font-display); font-size: clamp(44px, 5.2vw, 72px); font-weight: 800; line-height: .95; letter-spacing: -.05em; }
+  .ask-box .amount span { font-size: .38em; letter-spacing: -.02em; color: rgba(243,244,237,.7); display: block; margin-top: 8px; font-weight: 600; }
+  .alloc { display: grid; gap: 8px; margin-top: 2.4vh; }
+  .alloc-row { display: grid; grid-template-columns: 90px 1fr 46px; gap: 8px; align-items: center; font-size: 10px; color: rgba(243,244,237,.78); }
+  .alloc-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; }
+  .alloc-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f0c477, var(--amber)); }
+  .kpis { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2.2vh; }
+  .kpis span { padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-size: 9px; font-weight: 700; color: var(--ink-2); }
+  .repo { margin-top: 2.2vh; font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: #f0c477; }
+
+  .risk { width: 100%; border-collapse: collapse; font-size: clamp(10px, .88vw, 13px); }
+  .risk th, .risk td { padding: 1.15vh .9vw; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .risk thead th { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .risk td:first-child { font-weight: 700; color: var(--ink); width: 30%; }
+  .risk td:last-child { color: var(--ink-2); }
+
+  .notes-src { display: none; }
+  .hud {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, rgba(8,22,16,.92), rgba(8,22,16,0));
+    color: rgba(243,244,237,.8); font-size: 10px;
+  }
+  .hud-group { display: flex; align-items: center; gap: 6px; }
+  .hud button {
+    min-height: 30px; padding: 0 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.08); color: var(--cream); font-size: 10px; font-weight: 700;
+  }
+  .hud button:disabled { opacity: .35; }
+  .counter { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .hint { opacity: .55; font-size: 9px; }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--amber); z-index: 30; transition: width .25s ease; }
+  .notes {
+    position: fixed; left: 0; right: 0; bottom: 52px; z-index: 25;
+    max-height: 32vh; overflow: auto; display: none;
+    padding: 14px 28px 18px; background: #0d211a; color: rgba(243,244,237,.82);
+    border-top: 1px solid rgba(255,255,255,.1); font-size: 13px; line-height: 1.55;
+  }
+  .notes.open { display: block; }
+  .notes b { color: #f0c477; display: block; margin-bottom: 4px; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    .split, .cover-grid { grid-template-columns: 1fr; }
+    .phone-cover { display: none; }
+    .cards, .market, .steps { grid-template-columns: 1fr; }
+    .diagram { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); justify-self: center; }
+    .proof { grid-template-columns: 1fr; }
+    .phones { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  }
+
+  @media print {
+    @page { size: 13.333in 7.5in; margin: 0; }
+    html, body { background: #fff; }
+    .deck { width: 1280px; height: auto; overflow: visible; }
+    .slide {
+      display: flex !important; position: relative; width: 1280px; height: 720px;
+      padding: 48px 76px 56px; page-break-after: always; break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    .hud, .progress, .notes { display: none !important; }
+
+    /* Print viewports can be narrow; force the desktop composition. */
+    .split { grid-template-columns: 1.08fr .92fr !important; gap: 4vw !important; }
+    .split.wide { grid-template-columns: 1fr !important; }
+    .cover-grid { grid-template-columns: 1.02fr .98fr !important; gap: 3vw !important; }
+    .phone-cover { display: flex !important; }
+    .phone.cover-phone { width: 255px !important; }
+    .phone.small { width: 156px !important; }
+    .cards, .market, .steps { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+    .market { align-items: stretch !important; }
+    .market .card { min-height: 0 !important; }
+    .proof { grid-template-columns: repeat(2, 1fr) !important; }
+    .phones { grid-template-columns: repeat(3, 1fr) !important; gap: 14px !important; }
+    .diagram { grid-template-columns: 1fr auto 1.08fr auto 1fr !important; }
+    .arrow { transform: none !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 · Title -->
+  <section class="slide dark cover active">
+    <div class="cover-grid">
+      <div>
+        <div class="brand-row">
+          <div class="brandmark">ಕ</div>
+          <div>
+            <div class="brand">Kannad Gotilla</div>
+            <div class="tagline">Kannada not sorted? · Talk anyway</div>
+          </div>
+        </div>
+        <p class="kicker">Bengaluru auto assistant</p>
+        <h1>No Kannada?<br /><em>Still make the deal.</em></h1>
+        <p class="lede">A voice-first companion for agreeing an auto fare. Kannada to the driver, private Hindi to you — and your limit never leaves your pocket.</p>
+        <div class="cover-meta">
+          <span>Likhith · builder</span>
+          <span>Working prototype · 2026</span>
+          <span>github.com/LIKHITH453/kannad-gotilla</span>
+        </div>
+      </div>
+      <div class="phone-cover">
+        <div class="phone cover-phone"><img src="assets/landing-en.png" alt="Kannad Gotilla landing screen" /></div>
+      </div>
+    </div>
+    <div class="notes-src">Hi, I'm Likhith. In Bengaluru, millions of us step into an auto and the fare is negotiated in a language we don't speak. This is a working prototype that fixes that — without handing the negotiation to an app that can overpay or leak your limit.</div>
+  </section>
+
+  <!-- 2 · Problem -->
+  <section class="slide">
+    <header class="slide-head"><span class="slide-no">02</span><p class="kicker">The problem</p></header>
+    <h2>In Bengaluru, the fare is argued in a language the rider doesn't speak.</h2>
+    <div class="split">
+      <ul class="bullets">
+        <li>Bengaluru’s workforce is largely from outside Karnataka; many don’t speak Kannada. <span class="est">est.</span></li>
+        <li>Street-hail autos still negotiate verbally, in Kannada, at the kerb.</li>
+        <li>The workaround is typing numbers, calling a friend, or quietly overpaying.</li>
+      </ul>
+      <div class="bubbles">
+        <div class="bubble rider">“₹250?”</div>
+        <div class="broken">no shared language</div>
+        <div class="bubble driver" lang="kn">“ಎಷ್ಟು?”</div>
+      </div>
+    </div>
+    <p class="pull">The tax is small per ride — and <em>enormous at city scale.</em></p>
+    <div class="notes-src">Ride-hailing apps set the fare; street-hail autos still negotiate. If you don't share a language, you either overpay, walk away, or hand your phone to a stranger. Drivers lose time repeating themselves. The pain is small per ride and enormous in aggregate.</div>
+  </section>
+
+  <!-- 3 · Solution -->
+  <section class="slide">
+    <header class="slide-head"><span class="slide-no">03</span><p class="kicker">The solution</p></header>
+    <h2>A two-channel voice agent that negotiates in Kannada and keeps your limit private.</h2>
+    <div class="split wide">
+      <div class="diagram">
+        <div class="node">
+          <div class="icon">🗣️</div>
+          <h3>Rider</h3>
+          <p>Speaks Hindi or Hinglish. Sees large private Hindi text.</p>
+          <span class="lock-note">🔒 limit stays hidden</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node mid">
+          <div class="icon">🧠</div>
+          <h3>Consent state machine</h3>
+          <p>Reads back every amount. Asks on 50 vs 150. Only an explicit yes settles.</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="icon">🛺</div>
+          <h3>Driver</h3>
+          <p>Hears native Kannada from a fixed, auditable catalog.</p>
+        </div>
+      </div>
+      <ul class="bullets" style="margin-top:2.4vh">
+        <li><b>Not a translator: a negotiator.</b> The Kannada is a fixed catalog, so the app cannot invent an excuse or leak the limit.</li>
+        <li><b>Safety is structural.</b> A reducer with invariants, not a prompt hoping the model behaves.</li>
+      </ul>
+    </div>
+    <div class="notes-src">This is not a translator. It is a consent-safe negotiation. The Kannada is a fixed, auditable catalog, so the app cannot invent an excuse or leak the limit. The state machine is the safety property; the voice is the interface.</div>
+  </section>
+
+  <!-- 4 · Product -->
+  <section class="slide">
+    <header class="slide-head"><span class="slide-no">04</span><p class="kicker">The product</p></header>
+    <h2>From ₹250 to ₹150 in three taps — with a voice the driver understands.</h2>
+    <div class="phones" style="margin-top:1.6vh">
+      <div class="phone-card">
+        <div class="phone small"><img src="assets/landing-en.png" alt="Landing" /></div>
+        <div class="phone-cap"><b>1 · Start</b>Destination, usual fare, private limit.</div>
+      </div>
+      <div class="phone-card">
+        <div class="phone small"><img src="assets/ride-250.png" alt="₹250 above limit" /></div>
+        <div class="phone-cap"><b>2 · Decide</b>₹250 flagged above limit; counter ₹140.</div>
+      </div>
+      <div class="phone-card">
+        <div class="phone small"><img src="assets/agreed.png" alt="Agreed at ₹150" /></div>
+        <div class="phone-cap"><b>3 · Agree</b>Rider confirms; driver hears ₹150 fixed.</div>
+      </div>
+    </div>
+    <div class="metrics-strip">
+      <span class="pill"><b>3.8 ms</b> cached turn response</span>
+      <span class="pill"><b>230 ms</b> STT p50</span>
+      <span class="pill"><b>~0.4 s</b> first audio</span>
+      <span class="pill"><b>2</b> strikes → price buttons</span>
+    </div>
+    <div class="notes-src">Walk the demo. The rider never sees the driver's language, and the driver never sees the rider's limit. Turn response is 3.8 ms on a cached phrase; first audio is about 0.4 s; speech-to-text p50 is 230 ms.</div>
+  </section>
+
+  <!-- 5 · Why now -->
+  <section class="slide">
+    <header class="slide-head"><span class="slide-no">05</span><p class="kicker">Why now</p></header>
+    <h2>Indic voice just became fast, native, and cheap enough for a ₹5 transaction.</h2>
+    <div class="cards">
+      <div class="card"><div class="big">230 ms</div><div class="label">Saaras v4 STT</div><p>Code-mixed Kannada, Hindi and English — no separate translation step.</p></div>
+      <div class="card"><div class="big">0.4 s</div><div class="label">Bulbul v4 Flash</div><p>Native Kannada, streamed to the browser while synthesis continues.</p></div>
+      <div class="card"><div class="big">₹2 / 1k</div><div class="label">TTS characters</div><p>STT at ₹0.49/min. A cold ride costs ~₹3.5; a warm ride ~₹1.5.</p></div>
+    </div>
+    <ul class="bullets" style="margin-top:2.6vh">
+      <li>Three years ago this needed a call centre. Today it is two API calls and a browser.</li>
+      <li>The phrase cache is the margin: the same Kannada line is never paid for twice.</li>
+    </ul>
+    <div class="notes-src">Three years ago this needed a call centre. Today it is two API calls and a browser. The cost curve is what makes a ₹5 convenience fee viable; the cache is what makes the margin.</div>
+  </section>
+
+  <!-- 6 · Market -->
+  <section class="slide">
+    <header class="slide-head"><span class="slide-no">06</span><p class="kicker">Market</p></header>
+    <h2>A ₹9,000 crore convenience-fee market hides inside India's auto trips.</h2>
+    <div class="market">
+      <div class="card tam">
+        <div><div class="big">₹9,000 Cr</div><div class="sub">~5 crore auto trips/day in India × ₹5</div></div>
+        <span class="tag">TAM · est.</span>
+      </div>
+      <div class="card">
+        <div><div class="big">₹1,800 Cr</div><div class="sub">~1 crore trips/day in language-diverse metros</div></div>
+        <span class="tag">SAM · est.</span>
+      </div>
+      <div class="card">
+        <div><div class="big">₹27 Cr</div><div class="sub">1.5 lakh trips/day by year three</div></div>
+        <span class="tag">SOM · est.</span>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:2.4vh">We only need 0.3% of India’s auto trips to build a ₹27 crore business. The pilot starts with 1,000 negotiations.</p>
+    <div class="notes-src">These are sizing estimates, not measured revenue. India has roughly 8.5 million autos doing several trips a day; the language-diverse metros are where the problem is sharpest. We only need a fraction of a percent of trips to build a real business.</div>
+  </section>
+
+  <!-- 7 · Business model -->
+  <section class="slide">
+    <header class="slide-head"><span class="slide-no">07</span><p class="kicker">Business model</p></header>
+    <h2>₹5 per settled ride, with ~67% margin once the voice cache is warm.</h2>
+    <div class="split">
+      <div>
+        <ul class="bullets">
+          <li><b>Rider:</b> free to try; ₹5 per settled ride. No subscription until voice costs fall.</li>
+          <li><b>B2B:</b> ₹99 per employee per month for relocation, campuses and hotels.</li>
+          <li><b>Only settled rides are billed</b> — aligned with the rider, not with minutes.</li>
+        </ul>
+        <div class="margin-box"><b>67%</b><span>gross margin on a warm ride at ₹5<br />(~30% cold, before the cache fills)</span></div>
+      </div>
+      <table class="econ">
+        <thead><tr><th>Per ride</th><th>Cold</th><th>Warm</th></tr></thead>
+        <tbody>
+          <tr><td>STT (3 min)</td><td>₹1.47</td><td>₹1.47</td></tr>
+          <tr><td>TTS (~900 chars)</td><td>₹1.80</td><td>₹0.00</td></tr>
+          <tr><td>Infra</td><td>₹0.20</td><td>₹0.20</td></tr>
+          <tr><td class="total">Cost</td><td class="total">₹3.47</td><td class="total">₹1.67</td></tr>
+          <tr><td class="total">Price</td><td class="total">₹5.00</td><td class="total">₹5.00</td></tr>
+          <tr><td class="total">Margin</td><td>31%</td><td class="good">67%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notes-src">The first ride for a new phrase is the expensive one. After that the phrase is cached, so the margin flips from roughly a third to roughly two thirds. We charge only when a fare is settled, which aligns us with the rider.</div>
+  </section>
+
+  <!-- 8 · Proof -->
+  <section class="slide">
+    <header class="slide-head"><span class="slide-no">08</span><p class="kicker">Proof</p></header>
+    <h2>The hard part already works — and it is open source.</h2>
+    <div class="split">
+      <div class="proof">
+        <div class="card"><div class="big">51</div><div class="label">tests passing</div><p>Including a 3,000-run fuzz of the consent invariants.</p></div>
+        <div class="card"><div class="big">100%</div><div class="label">amount accuracy</div><p>Nine real-audio cases: Kannada, Hindi, English, code-mixed.</p></div>
+        <div class="card"><div class="big">230 ms</div><div class="label">STT p50</div><p>First audio ~0.4 s; a cold turn responds in 3.8 ms.</p></div>
+        <div class="card"><div class="big">0</div><div class="label">limit leaks</div><p>Invariant-checked on every transition, not prompt-hoped.</p></div>
+      </div>
+      <div class="terminal">
+        <div class="dim">$ cd server &amp;&amp; npm test</div>
+        <div>ℹ tests <span class="ok">51</span> · pass <span class="ok">51</span> · fail 0</div>
+        <div class="dim">$ npm run eval:stt</div>
+        <div>amount accuracy <span class="ok">100% (9/9)</span> · stt p50 256 ms</div>
+        <div class="dim">$ curl /api/health</div>
+        <div>{"mode":"live","speech":true}</div>
+        <div class="dim"># no revenue yet — the pilot is next</div>
+      </div>
+    </div>
+    <div class="notes-src">There is no revenue yet. This is evidence that the risky part is solved: understand the fare, never guess an ambiguous amount, never leak the limit, and speak Kannada the driver understands. The repo is public and the eval is reproducible.</div>
+  </section>
+
+  <!-- 9 · GTM -->
+  <section class="slide">
+    <header class="slide-head"><span class="slide-no">09</span><p class="kicker">Go to market</p></header>
+    <h2>Start where the language gap is loudest: newcomers, campuses, and PGs.</h2>
+    <div class="steps" style="margin-top:2.4vh">
+      <div class="step"><div class="num">01</div><h3>Riders</h3><p>Campus, WhatsApp and PG communities. Free to try; one tap to the demo.</p><span class="target">100 riders</span></div>
+      <div class="step"><div class="num">02</div><h3>Drivers</h3><p>Two auto stands with a weekly feedback loop. Drivers install nothing.</p><span class="target">20 drivers</span></div>
+      <div class="step"><div class="num">03</div><h3>Partners</h3><p>Relocation and campus deals; then a second language-diverse metro.</p><span class="target">2 B2B partners</span></div>
+    </div>
+    <ul class="bullets" style="margin-top:2.6vh">
+      <li>The pilot measures both sides: does the driver accept the app, and does the rider trust it?</li>
+      <li>Supply is stands, not an app install — the driver only has to hear Kannada.</li>
+    </ul>
+    <div class="notes-src">Drivers are the supply side, but they do not need an app — they just hear Kannada. We start where newcomers cluster and where a stand has a predictable set of drivers. The pilot measures both sides: does the driver accept the app, and does the rider trust it?</div>
+  </section>
+
+  <!-- 10 · Competition -->
+  <section class="slide">
+    <header class="slide-head"><span class="slide-no">10</span><p class="kicker">Competition &amp; moat</p></header>
+    <h2>Translation apps translate. Ride-hailing apps set the fare. We negotiate — safely.</h2>
+    <div class="split">
+      <div class="matrix-wrap">
+        <div class="axis-y">No limit protection → limit protected</div>
+        <div class="matrix">
+          <div class="quad"><span class="q">Does not negotiate · protects</span></div>
+          <div class="quad"><span class="q">Negotiates · protects</span><span class="dot us" style="right:12px;top:30px">Kannad Gotilla</span></div>
+          <div class="quad"><span class="q">Does not negotiate · no privacy</span><span class="dot them" style="left:12px;top:30px">Google Translate</span><span class="dot them" style="left:12px;top:54px">Phrasebooks</span><span class="dot them" style="left:12px;top:78px">Ride-hailing apps</span></div>
+          <div class="quad"><span class="q">Negotiates · no privacy</span><span class="dot them" style="right:12px;top:30px">Generic LLM wrapper</span></div>
+        </div>
+        <div class="axis-x">Does not negotiate → negotiates</div>
+      </div>
+      <ul class="moat">
+        <li><b>Consent state machine.</b> The safety does not depend on the model behaving.</li>
+        <li><b>Fixed Kannada catalog.</b> No hallucinated fares, no invented excuses, no limit leaks.</li>
+        <li><b>Cache + native voice.</b> A ₹1.5 warm ride is a cost moat competitors must match.</li>
+        <li><b>Outcome data.</b> Every settlement teaches the next counter-offer.</li>
+      </ul>
+    </div>
+    <div class="notes-src">A generic LLM could hallucinate a fare or leak the limit. Our safety does not depend on the model behaving; it depends on a reducer with invariants. That is hard to copy casually and easy to audit.</div>
+  </section>
+
+  <!-- 11 · Team + roadmap -->
+  <section class="slide">
+    <header class="slide-head"><span class="slide-no">11</span><p class="kicker">Team &amp; roadmap</p></header>
+    <h2>One builder shipped the whole stack; the next 90 days are a field pilot.</h2>
+    <div class="split">
+      <div>
+        <div class="team-card">
+          <div class="avatar">L</div>
+          <div>
+            <h3>Likhith</h3>
+            <p>Product, full-stack and voice. Shipped React, Node, Sarvam, Docker and CI solo. Seeking a growth/ops cofounder and mobility advisors.</p>
+          </div>
+        </div>
+        <ul class="bullets" style="margin-top:2.4vh">
+          <li>The prototype is real: the app, the voice pipeline, the tests and the deployment all work.</li>
+          <li>The next milestone is field evidence, not more code.</li>
+        </ul>
+      </div>
+      <div class="timeline">
+        <div class="tl"><div class="when">Days 0–30</div><div class="what"><b>Stand pilot.</b> 2 auto stands, 20 drivers, feedback on accents and trust.</div></div>
+        <div class="tl"><div class="when">Days 31–60</div><div class="what"><b>Rider pilot.</b> 100 newcomers, 1,000 negotiations, overpay and settle-rate tracking.</div></div>
+        <div class="tl"><div class="when">Days 61–90</div><div class="what"><b>Decide.</b> Keep, change or stop. If it works, open Mumbai and Hyderabad.</div></div>
+      </div>
+    </div>
+    <div class="notes-src">I am a solo builder, and I want to be honest about that. The prototype is real: the app, the voice pipeline, the tests and the deployment all work. The next milestone is not more code; it is field evidence.</div>
+  </section>
+
+  <!-- 12 · Ask -->
+  <section class="slide">
+    <header class="slide-head"><span class="slide-no">12</span><p class="kicker">The ask</p></header>
+    <h2>₹15 lakh and a fleet partner to run 1,000 real negotiations.</h2>
+    <div class="split">
+      <div class="ask-box">
+        <div class="amount">₹15L<span>90-day Bengaluru pilot</span></div>
+        <div class="alloc">
+          <div class="alloc-row"><span>Field ops</span><div class="alloc-bar"><span style="width:40%"></span></div><span>₹6L</span></div>
+          <div class="alloc-row"><span>Design &amp; security</span><div class="alloc-bar"><span style="width:20%"></span></div><span>₹3L</span></div>
+          <div class="alloc-row"><span>API &amp; infra</span><div class="alloc-bar"><span style="width:7%"></span></div><span>₹1L</span></div>
+          <div class="alloc-row"><span>Contingency</span><div class="alloc-bar"><span style="width:33%"></span></div><span>₹5L</span></div>
+        </div>
+        <div class="repo">github.com/LIKHITH453/kannad-gotilla</div>
+      </div>
+      <div>
+        <ul class="bullets">
+          <li><b>Pilot KPIs:</b> 70% settled, under 5% overpay, 4.5/5 rider trust.</li>
+          <li><b>Supply:</b> 20 drivers retained across two stands.</li>
+          <li><b>Next:</b> 3 language-diverse metros with the same playbook.</li>
+        </ul>
+        <div class="kpis">
+          <span>1,000 negotiations</span><span>100 riders</span><span>20 drivers</span><span>90 days</span>
+        </div>
+      </div>
+    </div>
+    <div class="notes-src">The pilot answers one question: does this work at a real auto stand, with real accents and real traffic? If the answer is yes, the same playbook goes to Mumbai, Hyderabad and Pune. Thank you.</div>
+  </section>
+
+  <!-- 13 · Appendix -->
+  <section class="slide">
+    <header class="slide-head"><span class="slide-no">A</span><p class="kicker">Appendix · risks we are testing</p></header>
+    <h2>What could break, and what the pilot measures.</h2>
+    <table class="risk" style="margin-top:2.4vh">
+      <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Kannada accents and street noise</td><td>Amount readback, 50/150 clarification, two-strike price buttons, real-audio eval.</td></tr>
+        <tr><td>Driver willingness</td><td>Free for drivers, 20-driver pilot, stand-level incentives.</td></tr>
+        <tr><td>Privacy and safety</td><td>No audio stored, limit hidden, app disclosure, HTTPS, no outbound calls.</td></tr>
+        <tr><td>API cost</td><td>Phrase cache, boot warming, streaming TTS, ₹5 settled-ride pricing.</td></tr>
+        <tr><td>Regulatory</td><td>Web prototype, no recording, no telephony; consent notice before field use.</td></tr>
+      </tbody>
+    </table>
+    <div class="notes-src">These are the risks we are explicitly testing in the pilot, not pretending they don't exist. The safety and privacy posture is already built into the prototype.</div>
+  </section>
+
+</div>
+
+<aside class="notes" id="notes"><b>Speaker notes</b><div id="notes-text"></div></aside>
+<div class="hud">
+  <div class="hud-group">
+    <span class="counter" id="counter">1 / 13</span>
+    <span class="hint">← → · N notes · F fullscreen</span>
+  </div>
+  <div class="hud-group">
+    <button type="button" id="notes-btn">Notes</button>
+    <button type="button" id="prev" aria-label="Previous slide">←</button>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const notesPanel = document.getElementById('notes');
+  const notesText = document.getElementById('notes-text');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  let index = 0;
+
+  function show(next) {
+    index = Math.max(0, Math.min(slides.length - 1, next));
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+    const source = slides[index].querySelector('.notes-src');
+    notesText.textContent = source ? source.textContent.trim() : '';
+    counter.textContent = (index + 1) + ' / ' + slides.length;
+    progress.style.width = (((index + 1) / slides.length) * 100) + '%';
+    try { history.replaceState(null, '', '#' + (index + 1)); } catch { /* file:// */ }
+  }
+
+  document.addEventListener('keydown', (event) => {
+    const key = event.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(key)) { event.preventDefault(); show(index + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(key)) { event.preventDefault(); show(index - 1); }
+    else if (key === 'Home') show(0);
+    else if (key === 'End') show(slides.length - 1);
+    else if (key.toLowerCase() === 'n') notesPanel.classList.toggle('open');
+    else if (key.toLowerCase() === 'f') {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen?.();
+    }
+  });
+
+  document.getElementById('prev').addEventListener('click', () => show(index - 1));
+  document.getElementById('next').addEventListener('click', () => show(index + 1));
+  document.getElementById('notes-btn').addEventListener('click', () => notesPanel.classList.toggle('open'));
+
+  const fromHash = Number(location.hash.replace('#', '')) - 1;
+  show(Number.isFinite(fromHash) && fromHash >= 0 ? fromHash : 0);
+</script>
+</body>
+</html>
