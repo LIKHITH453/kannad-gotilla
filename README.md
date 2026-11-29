@@ -1,5 +1,7 @@
 # Kannad Gotilla
 
+[![CI](https://github.com/LIKHITH453/kannad-gotilla/actions/workflows/ci.yml/badge.svg)](https://github.com/LIKHITH453/kannad-gotilla/actions/workflows/ci.yml)
+
 A voice-first companion for agreeing an auto fare in Bengaluru when the rider and driver do not share a language. Rohan speaks Hindi/Hinglish; the driver speaks Kannada. The app speaks Kannada out loud to the driver and keeps Rohan's side private, in Hindi, on the screen or in his earbuds.
 
 The design rule is simple: **the app never accepts a fare without Rohan's explicit yes, and never reveals his limit.**
