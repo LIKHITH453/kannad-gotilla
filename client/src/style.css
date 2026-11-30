@@ -309,6 +309,26 @@ button:disabled { cursor: not-allowed; }
   color: rgba(243, 244, 237, 0.88);
 }
 
+.setup-nokey {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #fbf0d8;
+  border: 1px solid #efdcb4;
+  color: #8a5a14;
+  font-size: 10.5px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.setup-nokey svg {
+  flex: none;
+  margin-top: 1px;
+}
+
 .setup-card {
   position: relative;
   z-index: 2;

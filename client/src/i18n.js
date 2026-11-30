@@ -22,6 +22,7 @@ export const LANDING = {
     footer: 'Prototype · no automatic deals · check every fare',
     privacy: 'No audio is stored. The mic runs only while you hold it.',
     mode: { live: 'Live', demo: 'Demo', offline: 'Offline', checking: 'Checking…' },
+    noKey: 'Sarvam key not set — voice is off. The demo still runs on scripted lines with text and price buttons. Add SARVAM_API_KEY to hear Kannada.',
     errors: {
       destination: 'Enter where you are going.',
       usual: 'Usual fare must be ₹10 or more.',
@@ -50,6 +51,7 @@ export const LANDING = {
     footer: 'प्रोटोटाइप · कोई अपने-आप डील नहीं · हर रकम खुद जाँचें',
     privacy: 'कोई ऑडियो सेव नहीं होता। माइक सिर्फ़ दबाने पर चलता है।',
     mode: { live: 'लाइव', demo: 'डेमो', offline: 'ऑफ़लाइन', checking: 'जाँच…' },
+    noKey: 'Sarvam key सेट नहीं है — आवाज़ बंद है। डेमो टेक्स्ट और कीमत के बटन से चलेगा। कन्नड़ सुनने के लिए SARVAM_API_KEY जोड़ें।',
     errors: {
       destination: 'कहाँ जाना है, यह लिखिए।',
       usual: 'सामान्य किराया ₹10 या ज़्यादा होना चाहिए।',

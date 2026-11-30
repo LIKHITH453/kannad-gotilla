@@ -41,15 +41,35 @@ chromium --headless --no-pdf-header-footer \
 
 ## Quick start
 
+### One command (Docker)
+
 ```bash
-cp .env.example .env
+docker compose up --build
+# → http://localhost:3000
+```
+
+That is the whole setup — no `.env`, no keys, no config. The container builds the client, serves the app and the API from one process, and boots in **demo mode**: the landing screen, the scripted negotiation, every price button and the consent sheet all work. The landing shows a "Sarvam key not set — voice is off" notice so nothing looks broken.
+
+To turn on real Kannada speech, pass a key:
+
+```bash
+SARVAM_API_KEY=sk_... docker compose up --build
+# or put SARVAM_API_KEY=sk_... in .env next to docker-compose.yml
+```
+
+`docker-compose.yml` maps `3000:3000` and has a healthcheck on `/api/health`, so opening the port shows the app itself, not a default page.
+
+### Local development
+
+```bash
+cp .env.example .env   # optional — only needed for live speech
 npm install
 npm run dev
 ```
 
 Open http://localhost:5173. The API runs on http://localhost:4000.
 
-For a single production server:
+For a single production server locally:
 
 ```bash
 npm run build
@@ -204,7 +224,7 @@ This is the honest fallback, and it is the default on iOS Safari.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `PORT` | `4000` | HTTP port |
+| `PORT` | `4000` locally, `3000` in the image | HTTP port |
 | `SARVAM_API_KEY` | empty | Enables live speech; empty runs demo mode |
 | `SARVAM_TTS_SPEAKER_KN` | `chetan_kn_conversation` | Kannada voice |
 | `SARVAM_TTS_SPEAKER_HI` | `shubh_hi_customer` | Hindi voice |
@@ -218,11 +238,16 @@ Video, camera and geolocation are denied in `Permissions-Policy`; only the micro
 ### Docker
 
 ```bash
+docker compose up --build          # demo mode, no key
+docker compose down                # stop
+
+# plain docker, if you prefer
 docker build -t kannad-gotilla .
-docker run --rm -p 4000:4000 -e SARVAM_API_KEY=... kannad-gotilla
+docker run --rm -p 3000:3000 kannad-gotilla
+docker run --rm -p 3000:3000 -e SARVAM_API_KEY=... kannad-gotilla
 ```
 
-The image builds the client, installs production dependencies only, runs as the `node` user, and has an HTTP healthcheck on `/api/health`. The TTS cache lives in `server/.cache/audio`; mount a volume if you want it to survive redeploys.
+The image builds the client, installs production dependencies only, runs as the `node` user on `PORT` (default **3000**), and has an HTTP healthcheck on `/api/health`. `.env` is excluded from the build context, so the image carries no keys. The TTS cache lives in `server/.cache/audio`; mount a volume if you want it to survive redeploys.
 
 ### Security and privacy
 
@@ -238,13 +263,14 @@ The image builds the client, installs production dependencies only, runs as the 
 
 - [ ] `npm test` — 51 passing
 - [ ] `npm run eval:stt` — amount accuracy 100% with a live key
+- [ ] `docker compose up --build` with no `.env` — app loads on :3000 in demo mode
 - [ ] `npm run build && npm start` — app loads on :4000
 - [ ] `GET /api/health` reports `mode: "live"` with the key set
 - [ ] Demo ride reaches ₹250, counter ₹140, accept ₹150
 - [ ] Real voice test with a Kannada speaker; check the readback
 - [ ] Landing toggles English ⇄ हिंदी and remembers the choice
 - [ ] Privacy line and app disclosure reviewed
-- [ ] `docker build` + `docker run` on `:4000` (health, cold turn, stream)
+- [ ] live key: cold turn, Kannada stream, `/api/metrics`
 - [ ] **Do not ship `.env` or `server/.cache`** — use `.env.example` and let the cache rebuild
 - [ ] HTTPS and an auth proxy for any non-demo deployment
 

@@ -234,6 +234,13 @@ function SetupScreen({
         </div>
       </header>
 
+      {health.state === 'ok' && !health.speech && (
+        <div className="setup-nokey" role="status">
+          <Icon name="alert" size={15} />
+          <span>{t.noKey}</span>
+        </div>
+      )}
+
       <section className="setup-hero">
         <p className="eyebrow">{t.eyebrow}</p>
         <h1>{t.hero1}<br /><em>{t.hero2}</em></h1>
